@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>身份证信息查询</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>身份证信息查询</h1>
+        
+        <!-- 标签页导航 -->
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="single">单个查询</button>
+                <button class="tab-btn" data-tab="batch">批量查询</button>
+                <button class="tab-btn" data-tab="excel">Excel批量查询</button>
+            </div>
+            
+            <!-- 单个查询标签页 -->
+            <div class="tab-content active" id="single-tab">
+                <form id="queryForm">
+                    <div class="form-group">
+                        <label for="name">姓名：</label>
+                        <input type="text" id="name" name="name" required placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="sfz">身份证号：</label>
+                        <input type="text" id="sfz" name="sfz" required placeholder="请输入18位身份证号">
+                    </div>
+                    <button type="submit" class="btn">查询</button>
+                </form>
+            </div>
+            
+            <!-- 批量查询标签页 -->
+            <div class="tab-content" id="batch-tab">
+                <form id="batchQueryForm">
+                    <div class="batch-form-controls">
+                        <button type="button" id="addRow" class="btn btn-secondary">添加一行</button>
+                        <button type="button" id="removeRow" class="btn btn-secondary">删除最后一行</button>
+                    </div>
+                    <div class="batch-table-container">
+                        <table id="batchTable">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>身份证号</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="text" name="batch_name[]" placeholder="请输入姓名" required></td>
+                                    <td><input type="text" name="batch_sfz[]" placeholder="请输入18位身份证号" required></td>
+                                </tr>
+                                <tr>
+                                    <td><input type="text" name="batch_name[]" placeholder="请输入姓名" required></td>
+                                    <td><input type="text" name="batch_sfz[]" placeholder="请输入18位身份证号" required></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="submit" class="btn">批量查询</button>
+                </form>
+            </div>
+            
+            <!-- Excel批量查询标签页 -->
+            <div class="tab-content" id="excel-tab">
+                <form id="excelQueryForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="excelFile">上传Excel文件：</label>
+                        <input type="file" id="excelFile" name="excelFile" accept=".xlsx,.xls" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label for="webPreview">
+                            <input type="checkbox" id="webPreview" name="webPreview" value="true">
+                            Web预览（在页面中显示结果，不下载文件）
+                        </label>
+                    </div>
+                    <div class="form-note">
+                        <p>注意：</p>
+                        <ul>
+                            <li>Excel文件必须包含两列：name（姓名）和sfz（身份证号）</li>
+                            <li>支持的文件格式：.xlsx, .xls</li>
+                            <li>默认情况下，查询结果将以Excel文件形式下载</li>
+                            <li>勾选Web预览后，结果将直接显示在页面中</li>
+                        </ul>
+                    </div>
+                    <button type="submit" class="btn">上传并查询</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- 分页控制 -->
+        <div id="pagination" class="pagination" style="display: none;">
+            <button id="prevPage" class="btn btn-secondary">上一页</button>
+            <span id="pageInfo" style="margin: 0 10px;">第 1 页，共 1 页</span>
+            <button id="nextPage" class="btn btn-secondary">下一页</button>
+        </div>
+        
+        <div id="result" class="result">
+            <!-- 结果将在这里显示 -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
