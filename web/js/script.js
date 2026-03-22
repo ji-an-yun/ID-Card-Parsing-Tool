@@ -492,3 +492,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+// 显示免责声明弹窗
+function showDisclaimer() {
+    document.getElementById('disclaimer-modal').style.display = 'block';
+}
+
+// 显示使用限制弹窗
+function showUsageRestrictions() {
+    document.getElementById('restrictions-modal').style.display = 'block';
+}
+
+// 关闭弹窗
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+// 点击弹窗外部关闭弹窗
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+}

@@ -1,3 +1,14 @@
+"""
+身份证信息解析工具 - 主程序
+
+重要声明：
+本工具仅用于身份证号的格式解析和算法计算，不具备官方身份验证功能。
+使用本工具即表示您同意遵守所有使用限制和免责声明。
+
+作者：林子奇
+许可证：MIT License
+"""
+
 import json
 import sqlite3
 from http.server import HTTPServer, BaseHTTPRequestHandler
@@ -22,6 +33,42 @@ D_DAY = datetime.now()
 # 配置常量
 SERVER_PORT = 8080
 DATABASE_NAME = 'sql/data.db'
+
+# 使用限制常量
+MAX_BATCH_SIZE = 1000  # 批量处理最大数量限制
+
+def show_legal_notice():
+    """
+    显示法律声明和使用警告
+    """
+    notice = """
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║                    身份证信息解析工具 - 法律声明                  ║
+    ╠══════════════════════════════════════════════════════════════════╣
+    ║  重要提示：                                                        ║
+    ║  1. 本工具仅用于身份证号的格式解析，不具备官方验证功能              ║
+    ║  2. 解析结果仅供参考，不能作为身份验证的法律依据                    ║
+    ║  3. 用户须确保数据来源合法，并独立承担全部法律责任                  ║
+    ║  4. 严禁用于非法收集个人信息、欺诈等违法犯罪活动                    ║
+    ║                                                                   ║
+    ║  使用本工具即表示您已阅读并同意：                                  ║
+    ║  - DISCLAIMER.md (免责声明)                                       ║
+    ║  - USAGE_RESTRICTIONS.md (使用限制)                               ║
+    ║                                                                   ║
+    ║  作者不对任何违法使用行为承担责任。                                ║
+    ╚══════════════════════════════════════════════════════════════════╝
+    """
+    print(notice)
+
+def validate_batch_size(items):
+    """
+    验证批量处理数量是否在限制范围内
+    :param items: 待处理的项目列表
+    :return: (是否合法, 错误信息)
+    """
+    if len(items) > MAX_BATCH_SIZE:
+        return False, f"批量处理数量超过限制（最大{MAX_BATCH_SIZE}条），请分批处理"
+    return True, None
 
 # 初始化数据库表
 def init_db():
@@ -548,6 +595,13 @@ class RequestHandler(BaseHTTPRequestHandler):
             post_data = self.rfile.read(content_length).decode('utf-8')
             # 解析JSON数据
             batch_data = json.loads(post_data)
+            
+            # 验证批量处理数量限制
+            is_valid, error_msg = validate_batch_size(batch_data)
+            if not is_valid:
+                self._send_json_error(400, error_msg)
+                return
+            
             # 处理批量查询
             results = []
             for item in batch_data:
@@ -849,13 +903,18 @@ class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
 if __name__ == '__main__':
+    # 显示法律声明
+    show_legal_notice()
+    
     # 启动多线程Web服务器
     try:
-        server_address = ('0.0.0.0', SERVER_PORT)
+        # 修改为仅监听本地接口，提高安全性
+        server_address = ('127.0.0.1', SERVER_PORT)
         # 使用多线程服务器
         httpd = ThreadingHTTPServer(server_address, RequestHandler)
         print(f'多线程Web服务器已启动，访问 http://localhost:{SERVER_PORT}')
         print('支持并发处理多个请求')
+        print('注意：服务器仅监听本地接口（127.0.0.1），外部网络无法直接访问')
         url = f'http://localhost:{SERVER_PORT}'
         webbrowser.open(url)
         print('按 Ctrl+C 停止服务器')

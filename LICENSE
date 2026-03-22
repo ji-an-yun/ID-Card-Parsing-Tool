@@ -19,3 +19,41 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+IMPORTANT LEGAL NOTICE / 重要法律声明
+
+This software license (MIT License) governs only the intellectual property
+rights related to the software code. It does NOT constitute an authorization
+or endorsement of any specific use of the software.
+
+本软件许可证（MIT许可证）仅管辖与软件代码相关的知识产权。它不构成对
+软件任何特定使用的授权或认可。
+
+Users must comply with all applicable laws and regulations when using this
+software, including but not limited to:
+- Personal Information Protection Law of the People's Republic of China
+- Cybersecurity Law of the People's Republic of China
+- Data Security Law of the People's Republic of China
+- Resident Identity Card Law of the People's Republic of China
+
+用户在使用本软件时必须遵守所有适用的法律法规，包括但不限于：
+- 《中华人民共和国个人信息保护法》
+- 《中华人民共和国网络安全法》
+- 《中华人民共和国数据安全法》
+- 《中华人民共和国居民身份证法》
+
+For detailed usage restrictions and disclaimer, please refer to:
+- DISCLAIMER.md
+- USAGE_RESTRICTIONS.md
+
+有关详细的使用限制和免责声明，请参阅：
+- DISCLAIMER.md
+- USAGE_RESTRICTIONS.md
+
+By using this software, you acknowledge that you have read, understood, and
+agree to comply with all the terms and conditions set forth in the above
+mentioned documents.
+
+使用本软件即表示您确认已阅读、理解并同意遵守上述文件中规定的所有条款和条件。

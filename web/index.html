@@ -3,20 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>身份证信息查询</title>
+    <title>身份证信息解析工具</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <div class="container">
-        <h1>身份证信息查询</h1>
+        <h1>身份证信息解析工具</h1>
+        
+        <!-- 法律声明横幅 -->
+        <div class="legal-notice">
+            <div class="notice-header">
+                <span class="warning-icon">⚠️</span>
+                <strong>重要法律声明</strong>
+            </div>
+            <div class="notice-content">
+                <p><strong>本工具仅用于身份证号的格式解析，不具备官方身份验证功能。</strong></p>
+                <ul>
+                    <li>解析结果仅供参考，不能作为身份验证的法律依据</li>
+                    <li>用户须确保数据来源合法，并独立承担全部法律责任</li>
+                    <li>严禁用于非法收集个人信息、欺诈等违法犯罪活动</li>
+                </ul>
+                <p class="notice-agreement">使用本工具即表示您已阅读并同意 <a href="#" onclick="showDisclaimer()">免责声明</a> 和 <a href="#" onclick="showUsageRestrictions()">使用限制</a></p>
+            </div>
+        </div>
+        
+        <!-- 免责声明弹窗 -->
+        <div id="disclaimer-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('disclaimer-modal')">&times;</span>
+                <h2>免责声明</h2>
+                <div class="modal-body">
+                    <p><strong>本软件按"原样"（AS IS）提供，作者不对使用本软件产生的任何后果承担责任。</strong></p>
+                    <ul>
+                        <li>本工具仅提供身份证号的格式解析功能，不具备官方验证能力</li>
+                        <li>解析结果仅供参考，不能作为身份验证的法律依据</li>
+                        <li>作者不对用户数据来源的合法性负责</li>
+                        <li>作者不对用户的使用行为负责</li>
+                        <li>用户须独立承担因使用本软件而产生的全部法律责任</li>
+                    </ul>
+                    <p>详见 DISCLAIMER.md 文件</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 使用限制弹窗 -->
+        <div id="restrictions-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('restrictions-modal')">&times;</span>
+                <h2>使用限制</h2>
+                <div class="modal-body">
+                    <p><strong>严禁将本软件用于以下用途：</strong></p>
+                    <ul>
+                        <li>非法收集公民个人信息</li>
+                        <li>未经授权处理他人身份证信息</li>
+                        <li>用于欺诈、诈骗等违法犯罪活动</li>
+                        <li>用于侵犯他人隐私权、个人信息权益</li>
+                        <li>任何违反《个人信息保护法》《网络安全法》等法律法规的活动</li>
+                    </ul>
+                    <p>详见 USAGE_RESTRICTIONS.md 文件</p>
+                </div>
+            </div>
+        </div>
         
         <!-- 标签页导航 -->
         <div class="tab-container">
             <div class="tab-buttons">
-                <button class="tab-btn active" data-tab="single">单个查询</button>
-                <button class="tab-btn" data-tab="batch">批量查询</button>
-                <button class="tab-btn" data-tab="excel">Excel批量查询</button>
+                <button class="tab-btn active" data-tab="single">单个解析</button>
+                <button class="tab-btn" data-tab="batch">批量解析</button>
+                <button class="tab-btn" data-tab="excel">Excel批量解析</button>
             </div>
             
             <!-- 单个查询标签页 -->
